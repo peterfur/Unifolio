@@ -349,6 +349,7 @@
         ? 'rentabilidad anual ponderada por dinero · todas las cuentas'
         : 'Se calcula con aportaciones y al menos 1 día de histórico';
 
+      const needsHistorySync = !!(STATUS.hasYahoo && !PAYLOAD.market_history && (HAS.degiro || HAS.ibkr || HAS.extra));
       const metricTiles = [
         {
           label: 'TTWROR acumulada (YTD)',
@@ -356,6 +357,7 @@
           cls: ytdPct != null ? sg(ytdPct) : '',
           sub: ytdSub,
           highlight: true,
+          showSyncBtn: needsHistorySync && ytdPct == null,
           tip: ytdMissingJan1
             ? `No se muestra TTWROR YTD porque la cartera existía antes del 1 ene ${valYear} y falta la valoración de esa fecha (evita comparar un tramo parcial con el año completo del S&P 500).`
             : 'Rentabilidad ponderada por tiempo (Time-Weighted Rate of Return): mide el rendimiento real de tus inversiones eliminando el efecto de cuándo aportas o retiras capital. Es la métrica comparable directamente con índices como S&P 500 o MSCI World.',
@@ -365,6 +367,7 @@
           value: annVal != null ? pct(annVal, 2) : '—',
           cls: annVal != null ? sg(annVal) : '',
           sub: annSub,
+          showSyncBtn: needsHistorySync && annVal == null,
           tip: 'TTWROR expresada como tasa anual equivalente ((1 + R)^(365/días) − 1). Solo se muestra cuando el periodo cubre al menos 30 días.',
         },
         {
@@ -381,6 +384,27 @@
         tile.appendChild(el('div', 'stat-label-row', `<span class="stat-label">${esc(mt.label)}</span><span class="stat-tip" title="${esc(mt.tip)}" aria-label="${esc(mt.tip)}">?</span>`));
         tile.appendChild(el('div', 'stat-value' + (mt.cls ? ' ' + mt.cls : ''), mt.value));
         tile.appendChild(el('div', 'stat-sub', mt.sub));
+        if (mt.showSyncBtn){
+          const actionRow = el('div', 'stat-sub', '<button type="button" class="btn-mini btn-mini-primary ttwror-sync-btn" style="margin-top:6px;">↻ Sincronizar histórico Yahoo/BCE</button><span class="ttwror-sync-status" style="margin-left:8px;"></span>');
+          const syncBtn = actionRow.querySelector('.ttwror-sync-btn');
+          const syncSt = actionRow.querySelector('.ttwror-sync-status');
+          syncBtn.addEventListener('click', async ()=>{
+            retRow.querySelectorAll('.ttwror-sync-btn').forEach(b=>{ b.disabled = true; });
+            syncSt.style.color = '';
+            syncSt.textContent = 'Sincronizando…';
+            try {
+              const r = await api('POST', '/api/market-history/sync', {});
+              const parts = [];
+              if (r.ttwrorYtd != null && isFinite(r.ttwrorYtd)) parts.push(`TTWROR YTD ${pct(r.ttwrorYtd, 2)}`);
+              reloadWithToast({ summary: `Histórico Yahoo/BCE sincronizado${parts.length ? ' (' + parts.join(' · ') + ')' : ''}` });
+            } catch (err){
+              syncSt.style.color = 'var(--critical)';
+              syncSt.textContent = err.message;
+              retRow.querySelectorAll('.ttwror-sync-btn').forEach(b=>{ b.disabled = false; });
+            }
+          });
+          tile.appendChild(actionRow);
+        }
         retRow.appendChild(tile);
       });
     }
