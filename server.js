@@ -251,6 +251,7 @@ function createApp(root, options) {
       },
       status: {
         hasApiKey: !!apiKey(),
+        hasYahoo: !!useYahooPrimary(),
         git: await store.gitInfo(),
         autoCommit: !!cfg.autoCommit,
         canUndo: store.listBackups().length > 0,
@@ -529,17 +530,18 @@ function createApp(root, options) {
 
   async function autoDetectSymbols(positions, existingSymbols, cfg, maxCount) {
     const autoSymbols = {};
-    if (!apiKey() || !positions || !positions.length) return autoSymbols;
+    const canYahoo = !!(yfClient && typeof yfClient.searchSymbol === 'function');
+    const preferYahoo = canYahoo && (useYahooPrimary() || !apiKey());
+    if ((!apiKey() && !canYahoo) || !positions || !positions.length) return autoSymbols;
     const seen = new Set();
     const candidates = positions.filter((p) => {
       const k = p && (p.isin || p.ticker);
       if (!k || existingSymbols[k] || seen.has(k)) return false;
       seen.add(k);
       return true;
-    }).slice(0, maxCount || 10);
+    }).slice(0, maxCount || (preferYahoo ? 25 : 10));
     if (!candidates.length) return autoSymbols;
-    const av = client();
-    const delayMs = cfg.alphaVantage.delayMs != null ? cfg.alphaVantage.delayMs : 1300;
+    const delayMs = preferYahoo ? 150 : (cfg.alphaVantage.delayMs != null ? cfg.alphaVantage.delayMs : 1300);
     for (let i = 0; i < candidates.length; i++) {
       if (i > 0 && delayMs > 0) await new Promise((resolve) => setTimeout(resolve, delayMs));
       const pos = candidates[i];
@@ -548,8 +550,15 @@ function createApp(root, options) {
       const query = cleanSearchQuery(pos.name) || pos.name;
       if (!query) continue;
       try {
-        const matches = await av.symbolSearch(query);
-        const best = pickBestSymbolMatch(matches, { currency: targetCur, name: pos.name });
+        let best = null;
+        if (preferYahoo) {
+          const res = await searchSymbolYahoo(pos.name, targetCur);
+          best = res && res.best;
+        }
+        if (!best && apiKey()) {
+          const matches = await client().symbolSearch(query);
+          best = pickBestSymbolMatch(matches, { currency: targetCur, name: pos.name });
+        }
         if (best && (!targetCur || best.currency === targetCur) && (!best.type || /^equity$/i.test(best.type)) && best.matchScore >= 0.6) {
           autoSymbols[key] = {
             symbol: best.symbol,
@@ -966,7 +975,24 @@ function createApp(root, options) {
         const q = await yfClient.quote(ySym);
         return { symbol, price: q.price, day: q.date, currency: q.currency, source: 'yahoo' };
       };
-      if (apiKey()) {
+      if (useYahooPrimary() && yfClient) {
+        try {
+          quote = await tryYahooValidate();
+        } catch (_) {
+          if (apiKey()) {
+            try { quote = await client().quote(symbol); } catch (err) {
+              if (err instanceof QuoteError) {
+                if (err.code === 'no_data' || err.code === 'premium') {
+                  throw new UserError(`No se reconoce ni devuelve precio para «${symbol}». Revisa el ticker o déjalo vacío para introducir el precio a mano.`, 'symbol');
+                }
+                warning = err.message;
+              } else { throw err; }
+            }
+          } else {
+            throw new UserError(`Yahoo Finance no reconoce ni devuelve precio para «${symbol}». Revisa el ticker o déjalo vacío para introducir el precio a mano.`, 'symbol');
+          }
+        }
+      } else if (apiKey()) {
         try {
           quote = await client().quote(symbol);
         } catch (err) {
@@ -1161,7 +1187,7 @@ if (require.main === module) {
     console.log('  ' + url);
     console.log('');
     console.log(`  Comprobaciones: ${sum.passed}/${sum.total} correctas` + (sum.errors ? `  ·  ${sum.errors} ERRORES (ejecuta "npm run check")` : ''));
-    console.log(`  Alpha Vantage:  ${(env.ALPHAVANTAGE_API_KEY || '').trim() ? 'clave configurada' : 'sin clave — los precios se introducen a mano (ver README)'}`);
+    console.log(`  Cotizaciones:   Yahoo Finance + Frankfurter (sin clave)${(env.ALPHAVANTAGE_API_KEY || '').trim() ? ' · Alpha Vantage como respaldo' : ''}`);
     console.log('');
     console.log('  Pulsa Ctrl+C para cerrar.');
     if (process.argv.includes('--open')) openBrowser(url);

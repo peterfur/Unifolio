@@ -1138,9 +1138,9 @@
 
     if (!B || B.error){
       body.innerHTML = `<div class="card bench-empty">
-        <p>${B && B.error ? esc(B.error) : `Para comparar tu cartera con ${esc(names)} hace falta descargar una vez su histórico desde Alpha Vantage (unas ${BENCHES.length * 2 + 2} consultas de las 25 diarias del plan gratuito). Se guarda en tu carpeta y después funciona sin conexión.`}</p>
+        <p>${B && B.error ? esc(B.error) : `Para comparar tu cartera con ${esc(names)} hace falta descargar una vez su histórico desde Yahoo Finance y el BCE (gratis y sin clave). Se guarda en tu carpeta y después funciona sin conexión.`}</p>
         <div class="bench-actions">
-          ${STATUS.hasApiKey ? refreshButton('↻ Descargar datos de los índices') : '<span class="row-sub">Configura tu clave de Alpha Vantage en «Actualizar precios» para los índices.</span>'}
+          ${(STATUS.hasYahoo || STATUS.hasApiKey) ? refreshButton('↻ Descargar datos de los índices') : '<span class="row-sub">Configura tu clave de Alpha Vantage en «Actualizar precios» para los índices.</span>'}
           ${syncHistoryButton()}
           <span class="modal-status" id="bench-status"></span>
         </div>
@@ -1207,7 +1207,7 @@
         <span class="row-sub">Índices hasta el ${isoLabel(B.asOf)}${B.fetched ? ` · descargados el ${isoLabel(B.fetched)}` : ''}${PAYLOAD.market_history && PAYLOAD.market_history.updatedAt ? ` · histórico Yahoo/BCE: ${isoLabel(String(PAYLOAD.market_history.updatedAt).slice(0, 10))}` : ''}</span>
         <div class="bench-foot-actions">
           ${syncHistoryButton()}
-          ${STATUS.hasApiKey ? refreshButton('↻ Actualizar índices') : ''}
+          ${(STATUS.hasYahoo || STATUS.hasApiKey) ? refreshButton('↻ Actualizar índices') : ''}
           <span class="modal-status" id="bench-status"></span>
         </div>
       </div>
@@ -2516,7 +2516,7 @@
     } else {
       parts.push('sin repositorio git (los cambios solo dejan copia de seguridad)');
     }
-    parts.push(STATUS.hasApiKey ? 'Alpha Vantage: clave configurada' : 'Alpha Vantage: sin clave — precios a mano');
+    parts.push(STATUS.hasYahoo ? 'Cotizaciones: Yahoo Finance + BCE' : (STATUS.hasApiKey ? 'Alpha Vantage: clave configurada' : 'Sin fuente automática — precios a mano'));
     $('app-status').innerHTML = parts.join(' <span class="sep">·</span> ');
     // Posiciones valoradas aún al precio de su última operación (DEGIRO o brókers adicionales).
     const provisional = degiro_open_positions.concat(EXTRA_POSITIONS_ALL).filter(p=>/^Precio de (la última operación|compra del )/.test(p.live_src || ''));
@@ -2728,7 +2728,7 @@
     }
 
     const avMap = () => CONFIG.symbols || {};
-    const canAuto = !!STATUS.hasApiKey;
+    const canAuto = !!(STATUS.hasYahoo || STATUS.hasApiKey);
     const fxStored = DATA.live_meta.fx || {};
     function posSymKey(p){ return (p && (p.isin || p.ticker)) || ''; }
     function rowCur(p){ const k = posSymKey(p); const av = canAuto && k ? avMap()[k] : null; return av ? av.cur : (p.live_price_cur || p.last_price_cur); }
@@ -2746,7 +2746,7 @@
       const map = avMap();
       const manualNames = MARKET_POS.filter(it=>!map[posSymKey(it.p)]).map(it=>it.p.name);
       $('price-modal-intro').innerHTML = canAuto
-        ? `Los extractos de movimientos no traen cotizaciones en vivo, así que al abrir esta ventana la aplicación las busca en Alpha Vantage con tu clave (marcadas <span class="auto-badge">auto</span>).${manualNames.length ? ` Sin símbolo configurado y, por tanto, a mano: <b>${manualNames.slice(0, 8).map(esc).join(', ')}${manualNames.length > 8 ? '…' : ''}</b>.` : ''} Al guardar se recalculan el valor, las plusvalías, los totales y la TIR. No afecta a Interactive Brokers.`
+        ? `Los extractos de movimientos no traen cotizaciones en vivo, así que al abrir esta ventana la aplicación las busca automáticamente en ${STATUS.hasYahoo ? 'Yahoo Finance y el BCE (sin clave)' : 'Alpha Vantage'} (marcadas <span class="auto-badge">auto</span>).${manualNames.length ? ` Sin símbolo configurado y, por tanto, a mano (puedes usar «Buscar» junto a cada posición): <b>${manualNames.slice(0, 8).map(esc).join(', ')}${manualNames.length > 8 ? '…' : ''}</b>.` : ''} Al guardar se recalculan el valor, las plusvalías, los totales y la TIR. No afecta a Interactive Brokers.`
         : `No hay clave de Alpha Vantage configurada, así que los precios se introducen a mano: escribe la última cotización de cada valor en la divisa indicada y revisa los tipos de cambio. Al guardar se recalculan el valor, las plusvalías, los totales y la TIR. No afecta a Interactive Brokers.
          <span class="key-box"><b>¿Quieres que los busque sola?</b> Pide una clave gratuita en alphavantage.co/support/#api-key y pégala aquí. Se guarda solo en este ordenador (archivo <span class="mono">.env</span>, que no se sube a GitHub).
          <span class="key-row"><input type="password" id="av-key-input" placeholder="Clave de Alpha Vantage" autocomplete="off" spellcheck="false" aria-label="Clave de Alpha Vantage"><button type="button" class="btn-secondary" id="av-key-save">Guardar clave</button></span><span id="av-key-status" class="key-status"></span></span>`;
@@ -2972,7 +2972,7 @@
             saveSymBtn.disabled = true;
             if (removeSymBtn) removeSymBtn.disabled = true;
             symStatus.style.color = '';
-            symStatus.textContent = canAuto ? 'Comprobando en Alpha Vantage…' : 'Guardando…';
+            symStatus.textContent = canAuto ? (STATUS.hasYahoo ? 'Comprobando en Yahoo Finance…' : 'Comprobando en Alpha Vantage…') : 'Guardando…';
             try {
               const payload = p.isin
                 ? { isin: p.isin, symbol: sym, cur: symCur, label: sym }
@@ -3192,7 +3192,7 @@
           if (item.optional){ optFail++; if (c.abort) aborted = true; }
           else { fail++; if (c.abort){ aborted = true; abortBanner = c.banner; } }
         }
-        if (!cached && !aborted) await sleep(CONFIG.delayMs || 1300);
+        if (!cached && !aborted) await sleep(STATUS.hasYahoo ? 150 : (CONFIG.delayMs || 1300));
       }
       if (myRun !== runId) return;
 

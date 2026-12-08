@@ -558,6 +558,8 @@ test('servidor: Yahoo Finance + Frankfurter + market-history.json + POST /api/ma
   await t.test('sin market-history.json, /api/portfolio degrada limpiamente', async () => {
     const r = await raw(port, 'GET', '/api/portfolio');
     assert.equal(r.status, 200);
+    assert.equal(r.json.status.hasYahoo, true);
+    assert.equal(r.json.status.hasApiKey, false);
     assert.equal(r.json.market_history, null);
     assert.equal(r.json.benchmark.portfolio.ytd, null);
     assert.equal(r.json.benchmark.portfolio.ytd_reason, 'sin_valoracion_enero');
