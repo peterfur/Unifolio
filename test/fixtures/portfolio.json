@@ -1,0 +1,1818 @@
+{
+  "schema_version": 1,
+  "ibkr": {
+    "account": "U0000001",
+    "broker": "Interactive Brokers Ireland Limited",
+    "period_start": "2025-06-20",
+    "period_end": "2026-06-19",
+    "nav_initial": 0,
+    "nav_final": 2388.01,
+    "cash_final": 28.87,
+    "cash_eur": 25.24,
+    "cash_usd": 4.17,
+    "cash_sek": 0,
+    "accrued_div": 3.63,
+    "twr_pct": 51.27,
+    "contributions": 1650,
+    "contribution_events": [
+      [
+        "2025-06-20",
+        250
+      ],
+      [
+        "2025-06-27",
+        350
+      ],
+      [
+        "2025-06-27",
+        50
+      ],
+      [
+        "2025-06-27",
+        500
+      ],
+      [
+        "2025-08-22",
+        250
+      ],
+      [
+        "2025-12-19",
+        250
+      ]
+    ],
+    "mtm_pl": 709.94,
+    "div_gross": 46.14,
+    "div_tax": -12.3,
+    "div_net": 33.83,
+    "fees": -9.38,
+    "stocks_cost": 1682.53,
+    "stocks_value": 2355.51,
+    "stocks_pl": 672.99,
+    "positions": [
+      {
+        "sym": "IBD1",
+        "name": "Empresa Demo 48",
+        "qty": 174,
+        "cur": "SEK",
+        "cost_u": 65.9,
+        "cost_tot": 11465.8,
+        "price": 74.15,
+        "value": 6451.05,
+        "pl_eur": 65.33,
+        "ret_pct": 12.53
+      },
+      {
+        "sym": "IBD2",
+        "name": "Empresa Demo 49",
+        "qty": 28,
+        "cur": "USD",
+        "cost_u": 82.07,
+        "cost_tot": 2297.98,
+        "price": 137.39,
+        "value": 1923.46,
+        "pl_eur": 675.3,
+        "ret_pct": 67.4
+      },
+      {
+        "sym": "IBD3",
+        "name": "Empresa Demo 50",
+        "qty": 9,
+        "cur": "SEK",
+        "cost_u": 388.64,
+        "cost_tot": 3497.8,
+        "price": 223.4,
+        "value": 1005.3,
+        "pl_eur": -67.65,
+        "ret_pct": -42.52
+      }
+    ],
+    "statement_generated": "2026-08-25",
+    "result": 738.01,
+    "xirr_pct": 51.42
+  },
+  "dividends": [
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 01",
+      "cur": "USD",
+      "gross_native": 57.09,
+      "gross_eur": 49.97,
+      "tax_eur": 0,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 02",
+      "cur": "EUR",
+      "gross_native": 49,
+      "gross_eur": 49,
+      "tax_eur": -14.7,
+      "approx": false
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 03",
+      "cur": "AUD",
+      "gross_native": 80,
+      "gross_eur": 46.56,
+      "tax_eur": 0,
+      "approx": true
+    },
+    {
+      "account": "IBKR",
+      "name": "Empresa Div 04",
+      "cur": "EUR",
+      "gross": 34.8,
+      "tax": -10.44,
+      "approx": false,
+      "gross_eur": 34.8,
+      "tax_eur": -10.44
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 05",
+      "cur": "EUR",
+      "gross_native": 31.09,
+      "gross_eur": 31.09,
+      "tax_eur": -1.55,
+      "approx": false
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 06",
+      "cur": "EUR",
+      "gross_native": 29.18,
+      "gross_eur": 29.18,
+      "tax_eur": -4.37,
+      "approx": false
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 07",
+      "cur": "SEK",
+      "gross_native": 247.56,
+      "gross_eur": 22.38,
+      "tax_eur": -6.71,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 08",
+      "cur": "USD",
+      "gross_native": 13.44,
+      "gross_eur": 11.79,
+      "tax_eur": -1.76,
+      "approx": true
+    },
+    {
+      "account": "IBKR",
+      "name": "Empresa Div 09",
+      "cur": "USD",
+      "gross_eur": 10.23,
+      "tax_eur": -1.53,
+      "approx": false
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 10",
+      "cur": "USD",
+      "gross_native": 9.89,
+      "gross_eur": 8.7,
+      "tax_eur": -1.3,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 11",
+      "cur": "USD",
+      "gross_native": 9.13,
+      "gross_eur": 7.85,
+      "tax_eur": -1.17,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 12",
+      "cur": "USD",
+      "gross_native": 5.25,
+      "gross_eur": 4.62,
+      "tax_eur": -0.7,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 13",
+      "cur": "SEK",
+      "gross_native": 38,
+      "gross_eur": 3.49,
+      "tax_eur": -1.04,
+      "approx": true
+    },
+    {
+      "account": "IBKR",
+      "name": "Empresa Div 14",
+      "cur": "SEK",
+      "gross_eur": 1.11,
+      "tax_eur": -0.33,
+      "approx": false
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 15",
+      "cur": "JPY",
+      "gross_native": 143,
+      "gross_eur": 0.87,
+      "tax_eur": -0.13,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 16",
+      "cur": "USD",
+      "gross_native": 0.44,
+      "gross_eur": 0.39,
+      "tax_eur": -0.05,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 17",
+      "cur": "HKD",
+      "gross_native": 0.83,
+      "gross_eur": 0.1,
+      "tax_eur": 0,
+      "approx": true
+    },
+    {
+      "account": "DEGIRO",
+      "name": "Empresa Div 18",
+      "cur": "USD",
+      "gross_native": 0.02,
+      "gross_eur": 0.02,
+      "tax_eur": 0,
+      "approx": true
+    }
+  ],
+  "degiro_open_positions": [
+    {
+      "name": "Empresa Demo 01",
+      "isin": "CA0000000008",
+      "qty": 500,
+      "cost_total": 3970.37,
+      "cost_avg": 7.9407,
+      "last_price": 9.9,
+      "last_price_cur": "CAD",
+      "last_price_date": "11-02-2026",
+      "live_price": 10.93,
+      "live_price_cur": "CAD",
+      "live_price_eur": 6.8231,
+      "live_value_eur": 3411.57,
+      "live_pl_eur": -558.8,
+      "live_pl_pct": -14.07,
+      "live_src": "Alpha Vantage (LMN.TRV), 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 02",
+      "isin": "SE0000000010",
+      "qty": 208,
+      "cost_total": 2532.16,
+      "cost_avg": 12.1738,
+      "last_price": 111.3,
+      "last_price_cur": "SEK",
+      "last_price_date": "14-07-2026",
+      "live_price": 135.5,
+      "live_price_cur": "SEK",
+      "live_price_eur": 12.2041,
+      "live_value_eur": 2538.46,
+      "live_pl_eur": 6.3,
+      "live_pl_pct": 0.25,
+      "live_src": "Precio introducido manualmente el 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 03",
+      "isin": "US0000000001",
+      "qty": 165,
+      "cost_total": 2793.78,
+      "cost_avg": 16.932,
+      "last_price": 18.2,
+      "last_price_cur": "USD",
+      "last_price_date": "25-08-2026",
+      "live_price": 15.29,
+      "live_price_cur": "USD",
+      "live_price_eur": 13.5766,
+      "live_value_eur": 2240.14,
+      "live_pl_eur": -553.64,
+      "live_pl_pct": -19.82,
+      "live_src": "Alpha Vantage (ROL), 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 04",
+      "isin": "US0000000002",
+      "qty": 9,
+      "cost_total": 2115.9,
+      "cost_avg": 235.1,
+      "last_price": 233.35,
+      "last_price_cur": "EUR",
+      "last_price_date": "15-07-2026",
+      "live_price": 295.65,
+      "live_price_cur": "USD",
+      "live_price_eur": 262.52,
+      "live_value_eur": 2362.68,
+      "live_pl_eur": 246.78,
+      "live_pl_pct": 11.66,
+      "live_src": "Precio introducido manualmente el 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 05",
+      "isin": "NL0000000006",
+      "qty": 6,
+      "cost_total": 1838.35,
+      "cost_avg": 306.3917,
+      "last_price": 299,
+      "last_price_cur": "EUR",
+      "last_price_date": "01-08-2025",
+      "live_price": 904.25,
+      "live_price_cur": "USD",
+      "live_price_eur": 802.9213,
+      "live_value_eur": 4817.53,
+      "live_pl_eur": 2979.18,
+      "live_pl_pct": 162.06,
+      "live_src": "Alpha Vantage (ASML), 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 06",
+      "isin": "CA0000000007",
+      "qty": 52,
+      "cost_total": 1630.13,
+      "cost_avg": 31.3487,
+      "last_price": 35.92,
+      "last_price_cur": "USD",
+      "last_price_date": "12-06-2026",
+      "live_price": 40.6,
+      "live_price_cur": "USD",
+      "live_price_eur": 36.0504,
+      "live_value_eur": 1874.62,
+      "live_pl_eur": 244.49,
+      "live_pl_pct": 15,
+      "live_src": "Alpha Vantage (DSGX), 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 07",
+      "isin": "US0000000003",
+      "qty": 21,
+      "cost_total": 1432.12,
+      "cost_avg": 68.1962,
+      "last_price": 67.95,
+      "last_price_cur": "EUR",
+      "last_price_date": "08-05-2025",
+      "live_price": 169.12,
+      "live_price_cur": "USD",
+      "live_price_eur": 150.1687,
+      "live_value_eur": 3153.54,
+      "live_pl_eur": 1721.42,
+      "live_pl_pct": 120.2,
+      "live_src": "Alpha Vantage (GOOGL), 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 08",
+      "isin": "US0000000004",
+      "qty": 6,
+      "cost_total": 1423.72,
+      "cost_avg": 237.2867,
+      "last_price": 274.28,
+      "last_price_cur": "USD",
+      "last_price_date": "25-06-2026",
+      "live_price": 362.97,
+      "live_price_cur": "USD",
+      "live_price_eur": 322.2962,
+      "live_value_eur": 1933.78,
+      "live_pl_eur": 510.06,
+      "live_pl_pct": 35.83,
+      "live_src": "Alpha Vantage (META), 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 09",
+      "isin": "AU0000000011",
+      "qty": 1000,
+      "cost_total": 1242.16,
+      "cost_avg": 1.2422,
+      "last_price": 1.83,
+      "last_price_cur": "AUD",
+      "last_price_date": "24-02-2026",
+      "live_price": 4.93,
+      "live_price_cur": "AUD",
+      "live_price_eur": 3.0389,
+      "live_value_eur": 3038.9,
+      "live_pl_eur": 1796.74,
+      "live_pl_pct": 144.65,
+      "live_src": "Precio introducido manualmente el 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 10",
+      "isin": "US0000000005",
+      "qty": 20,
+      "cost_total": 710.11,
+      "cost_avg": 35.5055,
+      "last_price": 36.86,
+      "last_price_cur": "USD",
+      "last_price_date": "10-10-2025",
+      "live_price": 46.01,
+      "live_price_cur": "USD",
+      "live_price_eur": 40.8542,
+      "live_value_eur": 817.08,
+      "live_pl_eur": 106.97,
+      "live_pl_pct": 15.06,
+      "live_src": "Alpha Vantage (KSPI), 2 oct 2026"
+    },
+    {
+      "name": "Empresa Demo 11",
+      "isin": "GR0000000009",
+      "qty": 73,
+      "cost_total": 555.46,
+      "cost_avg": 7.609,
+      "last_price": 7.26,
+      "last_price_cur": "EUR",
+      "last_price_date": "17-04-2025",
+      "live_price": 15.93,
+      "live_price_cur": "EUR",
+      "live_price_eur": 15.93,
+      "live_value_eur": 1162.89,
+      "live_pl_eur": 607.43,
+      "live_pl_pct": 109.36,
+      "live_src": "Alpha Vantage (AO2.FRK), 2 oct 2026"
+    }
+  ],
+  "degiro_realized": [
+    {
+      "name": "Empresa Demo 12",
+      "isin": "SE0000000012",
+      "pl": -282.95
+    },
+    {
+      "name": "Empresa Demo 13",
+      "isin": "AU0000000013",
+      "pl": -194.45
+    },
+    {
+      "name": "Empresa Demo 14",
+      "isin": "SE0000000014",
+      "pl": -91.21
+    },
+    {
+      "name": "Empresa Demo 15",
+      "isin": "US0000000015",
+      "pl": -75.25
+    },
+    {
+      "name": "Empresa Demo 16",
+      "isin": "US0000000016",
+      "pl": -73.57
+    },
+    {
+      "name": "Empresa Demo 17",
+      "isin": "US0000000017",
+      "pl": -63.21
+    },
+    {
+      "name": "Empresa Demo 18",
+      "isin": "DE0000000018",
+      "pl": -46.7
+    },
+    {
+      "name": "Empresa Demo 19",
+      "isin": "IE0000000019",
+      "pl": -42.5
+    },
+    {
+      "name": "Empresa Demo 20",
+      "isin": "JP0000000020",
+      "pl": -32.26
+    },
+    {
+      "name": "Empresa Demo 21",
+      "isin": "US0000000021",
+      "pl": -32.2
+    },
+    {
+      "name": "Empresa Demo 22",
+      "isin": "US0000000022",
+      "pl": -14.81
+    },
+    {
+      "name": "Empresa Demo 23",
+      "isin": "IT0000000023",
+      "pl": -14.8
+    },
+    {
+      "name": "Empresa Demo 24",
+      "isin": "US0000000024",
+      "pl": -13.9
+    },
+    {
+      "name": "Empresa Demo 25",
+      "isin": "US0000000025",
+      "pl": -12.49
+    },
+    {
+      "name": "Empresa Demo 26",
+      "isin": "US0000000026",
+      "pl": -11.01
+    },
+    {
+      "name": "Empresa Demo 27",
+      "isin": "FR0000000027",
+      "pl": -8.1
+    },
+    {
+      "name": "Empresa Demo 28",
+      "isin": "US0000000028",
+      "pl": -8.1
+    },
+    {
+      "name": "Empresa Demo 29",
+      "isin": "IE0000000029",
+      "pl": -7.69
+    },
+    {
+      "name": "Empresa Demo 30",
+      "isin": "IE0000000030",
+      "pl": -4.36
+    },
+    {
+      "name": "Empresa Demo 31",
+      "isin": "IE0000000031",
+      "pl": -4.08
+    },
+    {
+      "name": "Empresa Demo 32",
+      "isin": "FR0000000032",
+      "pl": -2.86
+    },
+    {
+      "name": "Empresa Demo 33",
+      "isin": "FR0000000033",
+      "pl": -2.41
+    },
+    {
+      "name": "Empresa Demo 34",
+      "isin": "US0000000034",
+      "pl": -0.55
+    },
+    {
+      "name": "Empresa Demo 35",
+      "isin": "LU0000000035",
+      "pl": -0.51
+    },
+    {
+      "name": "Empresa Demo 36",
+      "isin": "IE0000000036",
+      "pl": 0.59
+    },
+    {
+      "name": "Empresa Demo 37",
+      "isin": "IE0000000037",
+      "pl": 0.84
+    },
+    {
+      "name": "Empresa Demo 38",
+      "isin": "HK0000000038",
+      "pl": 2.7
+    },
+    {
+      "name": "Empresa Demo 39",
+      "isin": "CN0000000039",
+      "pl": 2.8
+    },
+    {
+      "name": "Empresa Demo 40",
+      "isin": "US0000000040",
+      "pl": 7.14
+    },
+    {
+      "name": "Empresa Demo 41",
+      "isin": "DK0000000041",
+      "pl": 10.69
+    },
+    {
+      "name": "Empresa Demo 42",
+      "isin": "US0000000042",
+      "pl": 14.09
+    },
+    {
+      "name": "Empresa Demo 43",
+      "isin": "US0000000043",
+      "pl": 15.11
+    },
+    {
+      "name": "Empresa Demo 44",
+      "isin": "US0000000044",
+      "pl": 20.96
+    },
+    {
+      "name": "Empresa Demo 45",
+      "isin": "SE0000000045",
+      "pl": 36.1
+    },
+    {
+      "name": "Empresa Demo 46",
+      "isin": "US0000000046",
+      "pl": 37.22
+    },
+    {
+      "name": "Empresa Demo 47",
+      "isin": "IE0000000047",
+      "pl": 63.38
+    },
+    {
+      "name": "Empresa Demo 08",
+      "isin": "US0000000004",
+      "pl": 77.2
+    },
+    {
+      "name": "Empresa Demo 04",
+      "isin": "US0000000002",
+      "pl": 893.4
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2023-11",
+      "ibkr": 0,
+      "degiro": 140,
+      "cum_ibkr": 0,
+      "cum_deg": 140,
+      "cum_total": 140
+    },
+    {
+      "month": "2024-07",
+      "ibkr": 0,
+      "degiro": 150,
+      "cum_ibkr": 0,
+      "cum_deg": 290,
+      "cum_total": 290
+    },
+    {
+      "month": "2025-01",
+      "ibkr": 0,
+      "degiro": 380,
+      "cum_ibkr": 0,
+      "cum_deg": 670,
+      "cum_total": 670
+    },
+    {
+      "month": "2025-02",
+      "ibkr": 0,
+      "degiro": 1350.5,
+      "cum_ibkr": 0,
+      "cum_deg": 2020.5,
+      "cum_total": 2020.5
+    },
+    {
+      "month": "2025-03",
+      "ibkr": 0,
+      "degiro": 1390,
+      "cum_ibkr": 0,
+      "cum_deg": 3410.5,
+      "cum_total": 3410.5
+    },
+    {
+      "month": "2025-04",
+      "ibkr": 0,
+      "degiro": 3395,
+      "cum_ibkr": 0,
+      "cum_deg": 6805.5,
+      "cum_total": 6805.5
+    },
+    {
+      "month": "2025-05",
+      "ibkr": 0,
+      "degiro": 3045,
+      "cum_ibkr": 0,
+      "cum_deg": 9850.5,
+      "cum_total": 9850.5
+    },
+    {
+      "month": "2025-06",
+      "ibkr": 1150,
+      "degiro": -835,
+      "cum_ibkr": 1150,
+      "cum_deg": 9015.5,
+      "cum_total": 10165.5
+    },
+    {
+      "month": "2025-07",
+      "ibkr": 0,
+      "degiro": 100,
+      "cum_ibkr": 1150,
+      "cum_deg": 9115.5,
+      "cum_total": 10265.5
+    },
+    {
+      "month": "2025-08",
+      "ibkr": 250,
+      "degiro": 214,
+      "cum_ibkr": 1400,
+      "cum_deg": 9329.5,
+      "cum_total": 10729.5
+    },
+    {
+      "month": "2025-09",
+      "ibkr": 0,
+      "degiro": 200,
+      "cum_ibkr": 1400,
+      "cum_deg": 9529.5,
+      "cum_total": 10929.5
+    },
+    {
+      "month": "2025-10",
+      "ibkr": 0,
+      "degiro": 1500,
+      "cum_ibkr": 1400,
+      "cum_deg": 11029.5,
+      "cum_total": 12429.5
+    },
+    {
+      "month": "2025-11",
+      "ibkr": 0,
+      "degiro": 865,
+      "cum_ibkr": 1400,
+      "cum_deg": 11894.5,
+      "cum_total": 13294.5
+    },
+    {
+      "month": "2025-12",
+      "ibkr": 250,
+      "degiro": 330,
+      "cum_ibkr": 1650,
+      "cum_deg": 12224.5,
+      "cum_total": 13874.5
+    },
+    {
+      "month": "2026-01",
+      "ibkr": 0,
+      "degiro": 775,
+      "cum_ibkr": 1650,
+      "cum_deg": 12999.5,
+      "cum_total": 14649.5
+    },
+    {
+      "month": "2026-02",
+      "ibkr": 0,
+      "degiro": 750,
+      "cum_ibkr": 1650,
+      "cum_deg": 13749.5,
+      "cum_total": 15399.5
+    },
+    {
+      "month": "2026-03",
+      "ibkr": 0,
+      "degiro": 2100,
+      "cum_ibkr": 1650,
+      "cum_deg": 15849.5,
+      "cum_total": 17499.5
+    },
+    {
+      "month": "2026-05",
+      "ibkr": 0,
+      "degiro": 250,
+      "cum_ibkr": 1650,
+      "cum_deg": 16099.5,
+      "cum_total": 17749.5
+    },
+    {
+      "month": "2026-06",
+      "ibkr": 0,
+      "degiro": 250,
+      "cum_ibkr": 1650,
+      "cum_deg": 16349.5,
+      "cum_total": 17999.5
+    },
+    {
+      "month": "2026-07",
+      "ibkr": 0,
+      "degiro": 1000,
+      "cum_ibkr": 1650,
+      "cum_deg": 17349.5,
+      "cum_total": 18999.5
+    },
+    {
+      "month": "2026-08",
+      "ibkr": 0,
+      "degiro": 250,
+      "cum_ibkr": 1650,
+      "cum_deg": 17599.5,
+      "cum_total": 19249.5
+    },
+    {
+      "month": "2026-09",
+      "ibkr": 0,
+      "degiro": 300,
+      "cum_ibkr": 1650,
+      "cum_deg": 17899.5,
+      "cum_total": 19549.5
+    }
+  ],
+  "combined": {
+    "total_contributions": 19553.4,
+    "ibkr_contributions": 1650,
+    "degiro_contributions": 17903.4,
+    "degiro_deposits_gross": 18749.5,
+    "degiro_withdrawals": -850,
+    "degiro_promo": 3.9,
+    "total_div_net": 266.28,
+    "ibkr_div_net": 33.83,
+    "degiro_div_gross": 265.97,
+    "degiro_div_tax": -33.52,
+    "degiro_div_net": 232.45,
+    "total_fees": -320.44,
+    "ibkr_fees": -9.38,
+    "degiro_fees": -313.31,
+    "degiro_fees_breakdown": {
+      "trade": -278.55,
+      "market_conn": -27.72,
+      "adr": -0.86,
+      "trustly": -6,
+      "fr_tax": -0.18
+    },
+    "degiro_interest": -43.23,
+    "degiro_sec_lending": 0.01,
+    "open_positions_count": 14,
+    "ibkr_positions_count": 3,
+    "degiro_positions_count": 11,
+    "combined_cost_basis": 21926.79,
+    "degiro_open_cost_total": 20244.26,
+    "degiro_realized_total": 142.25,
+    "degiro_realized_gains": 1182.22,
+    "degiro_realized_losses": -1039.97,
+    "degiro_realized_count": 38,
+    "degiro_realized_gains_count": 14,
+    "degiro_realized_losses_count": 24,
+    "degiro_cash_wallet": -2043.61,
+    "degiro_date_min": "2023-11-08",
+    "degiro_date_max": "2026-10-02",
+    "degiro_value_total": 27351.19,
+    "degiro_unrealized_pl": 7106.93,
+    "degiro_unrealized_pct": 35.11,
+    "degiro_xirr_pct": 36.25,
+    "degiro_total_return": 7403.65,
+    "degiro_total_return_pct": 41.35,
+    "degiro_implied_cash": -2044.14,
+    "degiro_non_trade_fees": -34.76,
+    "portfolio_value_total": 27695.06,
+    "portfolio_total_return": 8141.66,
+    "portfolio_total_return_pct": 41.64,
+    "degiro_movements_count": 1239,
+    "metrics": {
+      "as_of_iso": "2026-10-02",
+      "snapshots_count": 1,
+      "ttwror_ytd_pct": null,
+      "ttwror_ytd_ann_pct": null,
+      "ttwror_ytd_start_iso": null,
+      "ttwror_ytd_days": 0,
+      "ttwror_ytd_partial": false,
+      "ttwror_total_pct": null,
+      "ttwror_total_ann_pct": null,
+      "ttwror_total_start_iso": null,
+      "ttwror_total_days": 0,
+      "xirr_pct": 37.26,
+      "currency_exposure": [
+        {
+          "cur": "USD",
+          "value_eur": 18890.08,
+          "weight_pct": 63.59,
+          "drop10_eur": 1889.01
+        },
+        {
+          "cur": "CAD",
+          "value_eur": 3411.57,
+          "weight_pct": 11.48,
+          "drop10_eur": 341.16
+        },
+        {
+          "cur": "SEK",
+          "value_eur": 3203.26,
+          "weight_pct": 10.78,
+          "drop10_eur": 320.33
+        },
+        {
+          "cur": "AUD",
+          "value_eur": 3038.9,
+          "weight_pct": 10.23,
+          "drop10_eur": 303.89
+        },
+        {
+          "cur": "EUR",
+          "value_eur": 1162.89,
+          "weight_pct": 3.91,
+          "drop10_eur": 0
+        }
+      ]
+    }
+  },
+  "live_meta": {
+    "fetched_date": "2 oct 2026",
+    "fetched_date_long": "2 de octubre de 2026",
+    "manual": false,
+    "fx": {
+      "EUR": 1,
+      "USD": 1.1262,
+      "SEK": 11.1028,
+      "AUD": 1.6223,
+      "CAD": 1.6019
+    },
+    "sources": [
+      "Alpha Vantage (LMN.TRV), 2 oct 2026",
+      "Precio introducido manualmente el 2 oct 2026",
+      "Alpha Vantage (ROL), 2 oct 2026",
+      "Precio introducido manualmente el 2 oct 2026",
+      "Alpha Vantage (ASML), 2 oct 2026",
+      "Alpha Vantage (DSGX), 2 oct 2026",
+      "Alpha Vantage (GOOGL), 2 oct 2026",
+      "Alpha Vantage (META), 2 oct 2026",
+      "Precio introducido manualmente el 2 oct 2026",
+      "Alpha Vantage (KSPI), 2 oct 2026",
+      "Alpha Vantage (AO2.FRK), 2 oct 2026"
+    ],
+    "valuation_iso": "2026-10-02"
+  },
+  "behavior": {
+    "quarterly": [
+      {
+        "quarter": "2023-Q4",
+        "n_trades": 2,
+        "n_buys": 2,
+        "n_sells": 0,
+        "tickers": 2,
+        "capital": 169.46,
+        "avg_buy_size": 84.73
+      },
+      {
+        "quarter": "2024-Q2",
+        "n_trades": 1,
+        "n_buys": 1,
+        "n_sells": 0,
+        "tickers": 1,
+        "capital": 103.92,
+        "avg_buy_size": 103.92
+      },
+      {
+        "quarter": "2024-Q3",
+        "n_trades": 2,
+        "n_buys": 1,
+        "n_sells": 1,
+        "tickers": 1,
+        "capital": 241.9,
+        "avg_buy_size": 241.9
+      },
+      {
+        "quarter": "2024-Q4",
+        "n_trades": 1,
+        "n_buys": 1,
+        "n_sells": 0,
+        "tickers": 1,
+        "capital": 255.48,
+        "avg_buy_size": 255.48
+      },
+      {
+        "quarter": "2025-Q1",
+        "n_trades": 28,
+        "n_buys": 19,
+        "n_sells": 9,
+        "tickers": 20,
+        "capital": 7566.94,
+        "avg_buy_size": 398.26
+      },
+      {
+        "quarter": "2025-Q2",
+        "n_trades": 103,
+        "n_buys": 62,
+        "n_sells": 41,
+        "tickers": 31,
+        "capital": 42445.42,
+        "avg_buy_size": 684.6
+      },
+      {
+        "quarter": "2025-Q3",
+        "n_trades": 9,
+        "n_buys": 5,
+        "n_sells": 4,
+        "tickers": 5,
+        "capital": 3610.92,
+        "avg_buy_size": 722.18
+      },
+      {
+        "quarter": "2025-Q4",
+        "n_trades": 13,
+        "n_buys": 10,
+        "n_sells": 3,
+        "tickers": 6,
+        "capital": 7295.3,
+        "avg_buy_size": 729.53
+      },
+      {
+        "quarter": "2026-Q1",
+        "n_trades": 21,
+        "n_buys": 19,
+        "n_sells": 2,
+        "tickers": 7,
+        "capital": 12176.79,
+        "avg_buy_size": 640.88
+      },
+      {
+        "quarter": "2026-Q2",
+        "n_trades": 7,
+        "n_buys": 6,
+        "n_sells": 1,
+        "tickers": 6,
+        "capital": 6972.09,
+        "avg_buy_size": 1162.02
+      },
+      {
+        "quarter": "2026-Q3",
+        "n_trades": 9,
+        "n_buys": 7,
+        "n_sells": 2,
+        "tickers": 4,
+        "capital": 8489.27,
+        "avg_buy_size": 1212.75
+      }
+    ],
+    "episodes": [
+      {
+        "isin": "US0000000040",
+        "name": "Empresa Demo 40",
+        "open": "2024-07-26T00:00:00",
+        "close": "2024-09-25T00:00:00",
+        "holding_days": 61,
+        "pnl": 7.14
+      },
+      {
+        "isin": "LU0000000035",
+        "name": "Empresa Demo 35",
+        "open": "2025-01-17T00:00:00",
+        "close": "2025-02-06T00:00:00",
+        "holding_days": 20,
+        "pnl": -0.51
+      },
+      {
+        "isin": "HK0000000038",
+        "name": "Empresa Demo 38",
+        "open": "2023-11-08T00:00:00",
+        "close": "2025-02-18T00:00:00",
+        "holding_days": 468,
+        "pnl": 2.7
+      },
+      {
+        "isin": "FR0000000033",
+        "name": "Empresa Demo 33",
+        "open": "2024-06-14T00:00:00",
+        "close": "2025-02-19T00:00:00",
+        "holding_days": 250,
+        "pnl": -2.41
+      },
+      {
+        "isin": "US0000000016",
+        "name": "Empresa Demo 16",
+        "open": "2025-01-21T00:00:00",
+        "close": "2025-03-06T00:00:00",
+        "holding_days": 44,
+        "pnl": -73.57
+      },
+      {
+        "isin": "SE0000000045",
+        "name": "Empresa Demo 45",
+        "open": "2025-02-18T00:00:00",
+        "close": "2025-03-06T00:00:00",
+        "holding_days": 16,
+        "pnl": 36.1
+      },
+      {
+        "isin": "FR0000000032",
+        "name": "Empresa Demo 32",
+        "open": "2025-02-03T00:00:00",
+        "close": "2025-03-11T00:00:00",
+        "holding_days": 36,
+        "pnl": -2.86
+      },
+      {
+        "isin": "US0000000024",
+        "name": "Empresa Demo 24",
+        "open": "2025-02-19T00:00:00",
+        "close": "2025-03-13T00:00:00",
+        "holding_days": 22,
+        "pnl": -13.9
+      },
+      {
+        "isin": "US0000000025",
+        "name": "Empresa Demo 25",
+        "open": "2025-01-22T00:00:00",
+        "close": "2025-03-13T00:00:00",
+        "holding_days": 50,
+        "pnl": -12.49
+      },
+      {
+        "isin": "IE0000000030",
+        "name": "Empresa Demo 30",
+        "open": "2025-03-18T00:00:00",
+        "close": "2025-03-19T00:00:00",
+        "holding_days": 1,
+        "pnl": -4.36
+      },
+      {
+        "isin": "US0000000044",
+        "name": "Empresa Demo 44",
+        "open": "2023-11-08T00:00:00",
+        "close": "2025-04-03T00:00:00",
+        "holding_days": 512,
+        "pnl": 17.3
+      },
+      {
+        "isin": "IE0000000037",
+        "name": "Empresa Demo 37",
+        "open": "2025-02-17T00:00:00",
+        "close": "2025-04-04T00:00:00",
+        "holding_days": 46,
+        "pnl": 0.84
+      },
+      {
+        "isin": "DE0000000018",
+        "name": "Empresa Demo 18",
+        "open": "2025-03-06T00:00:00",
+        "close": "2025-04-09T00:00:00",
+        "holding_days": 34,
+        "pnl": -46.7
+      },
+      {
+        "isin": "US0000000042",
+        "name": "Empresa Demo 42",
+        "open": "2025-04-09T00:00:00",
+        "close": "2025-04-10T00:00:00",
+        "holding_days": 1,
+        "pnl": 14.09
+      },
+      {
+        "isin": "IE0000000019",
+        "name": "Empresa Demo 19",
+        "open": "2025-03-24T00:00:00",
+        "close": "2025-04-24T00:00:00",
+        "holding_days": 31,
+        "pnl": -42.5
+      },
+      {
+        "isin": "JP0000000020",
+        "name": "Empresa Demo 20",
+        "open": "2025-03-06T00:00:00",
+        "close": "2025-04-30T00:00:00",
+        "holding_days": 55,
+        "pnl": -18.75
+      },
+      {
+        "isin": "US0000000015",
+        "name": "Empresa Demo 15",
+        "open": "2025-02-26T00:00:00",
+        "close": "2025-04-30T00:00:00",
+        "holding_days": 63,
+        "pnl": -37.77
+      },
+      {
+        "isin": "US0000000017",
+        "name": "Empresa Demo 17",
+        "open": "2024-12-19T00:00:00",
+        "close": "2025-04-30T00:00:00",
+        "holding_days": 132,
+        "pnl": -63.21
+      },
+      {
+        "isin": "IE0000000031",
+        "name": "Empresa Demo 31",
+        "open": "2025-03-18T00:00:00",
+        "close": "2025-05-06T00:00:00",
+        "holding_days": 49,
+        "pnl": -4.08
+      },
+      {
+        "isin": "IE0000000029",
+        "name": "Empresa Demo 29",
+        "open": "2025-04-01T00:00:00",
+        "close": "2025-05-07T00:00:00",
+        "holding_days": 36,
+        "pnl": -7.69
+      },
+      {
+        "isin": "IE0000000036",
+        "name": "Empresa Demo 36",
+        "open": "2025-03-13T00:00:00",
+        "close": "2025-05-07T00:00:00",
+        "holding_days": 55,
+        "pnl": 0.59
+      },
+      {
+        "isin": "DK0000000041",
+        "name": "Empresa Demo 41",
+        "open": "2025-05-06T00:00:00",
+        "close": "2025-05-08T00:00:00",
+        "holding_days": 2,
+        "pnl": 10.69
+      },
+      {
+        "isin": "CN0000000039",
+        "name": "Empresa Demo 39",
+        "open": "2025-02-18T00:00:00",
+        "close": "2025-05-09T00:00:00",
+        "holding_days": 80,
+        "pnl": 2.8
+      },
+      {
+        "isin": "US0000000028",
+        "name": "Empresa Demo 28",
+        "open": "2025-04-24T00:00:00",
+        "close": "2025-05-14T00:00:00",
+        "holding_days": 20,
+        "pnl": -9.88
+      },
+      {
+        "isin": "US0000000026",
+        "name": "Empresa Demo 26",
+        "open": "2025-05-14T00:00:00",
+        "close": "2025-05-15T00:00:00",
+        "holding_days": 1,
+        "pnl": 164.46
+      },
+      {
+        "isin": "US0000000044",
+        "name": "Empresa Demo 44",
+        "open": "2025-04-04T00:00:00",
+        "close": "2025-05-16T00:00:00",
+        "holding_days": 42,
+        "pnl": 15.9
+      },
+      {
+        "isin": "US0000000046",
+        "name": "Empresa Demo 46",
+        "open": "2025-05-13T00:00:00",
+        "close": "2025-05-20T00:00:00",
+        "holding_days": 7,
+        "pnl": -65.14
+      },
+      {
+        "isin": "US0000000026",
+        "name": "Empresa Demo 26",
+        "open": "2025-05-20T00:00:00",
+        "close": "2025-05-20T00:00:00",
+        "holding_days": 0,
+        "pnl": -1.42
+      },
+      {
+        "isin": "IT0000000023",
+        "name": "Empresa Demo 23",
+        "open": "2025-05-21T00:00:00",
+        "close": "2025-05-23T00:00:00",
+        "holding_days": 2,
+        "pnl": -14.8
+      },
+      {
+        "isin": "US0000000046",
+        "name": "Empresa Demo 46",
+        "open": "2025-05-20T00:00:00",
+        "close": "2025-05-23T00:00:00",
+        "holding_days": 3,
+        "pnl": -69.62
+      },
+      {
+        "isin": "IE0000000047",
+        "name": "Empresa Demo 47",
+        "open": "2025-03-12T00:00:00",
+        "close": "2025-05-26T00:00:00",
+        "holding_days": 75,
+        "pnl": 63.38
+      },
+      {
+        "isin": "FR0000000027",
+        "name": "Empresa Demo 27",
+        "open": "2025-05-29T00:00:00",
+        "close": "2025-05-30T00:00:00",
+        "holding_days": 1,
+        "pnl": -8.1
+      },
+      {
+        "isin": "US0000000022",
+        "name": "Empresa Demo 22",
+        "open": "2025-05-27T00:00:00",
+        "close": "2025-05-30T00:00:00",
+        "holding_days": 3,
+        "pnl": -14.81
+      },
+      {
+        "isin": "US0000000034",
+        "name": "Empresa Demo 34",
+        "open": "2025-05-23T00:00:00",
+        "close": "2025-05-30T00:00:00",
+        "holding_days": 7,
+        "pnl": -0.55
+      },
+      {
+        "isin": "US0000000026",
+        "name": "Empresa Demo 26",
+        "open": "2025-05-23T00:00:00",
+        "close": "2025-06-17T00:00:00",
+        "holding_days": 25,
+        "pnl": 132.22
+      },
+      {
+        "isin": "US0000000021",
+        "name": "Empresa Demo 21",
+        "open": "2025-06-18T00:00:00",
+        "close": "2025-06-20T00:00:00",
+        "holding_days": 2,
+        "pnl": -397.38
+      },
+      {
+        "isin": "US0000000026",
+        "name": "Empresa Demo 26",
+        "open": "2025-06-20T00:00:00",
+        "close": "2025-06-26T00:00:00",
+        "holding_days": 6,
+        "pnl": -110.7
+      },
+      {
+        "isin": "US0000000043",
+        "name": "Empresa Demo 43",
+        "open": "2025-05-21T00:00:00",
+        "close": "2025-07-16T00:00:00",
+        "holding_days": 56,
+        "pnl": -300.48
+      },
+      {
+        "isin": "US0000000044",
+        "name": "Empresa Demo 44",
+        "open": "2025-05-16T00:00:00",
+        "close": "2025-08-06T00:00:00",
+        "holding_days": 82,
+        "pnl": -12.24
+      },
+      {
+        "isin": "AU0000000013",
+        "name": "Empresa Demo 13",
+        "open": "2025-05-30T00:00:00",
+        "close": "2025-11-10T00:00:00",
+        "holding_days": 164,
+        "pnl": 99.01
+      },
+      {
+        "isin": "US0000000004",
+        "name": "Empresa Demo 08",
+        "open": "2025-05-06T00:00:00",
+        "close": "2026-01-29T00:00:00",
+        "holding_days": 268,
+        "pnl": 77.2
+      },
+      {
+        "isin": "SE0000000014",
+        "name": "Empresa Demo 14",
+        "open": "2025-04-30T00:00:00",
+        "close": "2026-02-05T00:00:00",
+        "holding_days": 281,
+        "pnl": -172.23
+      },
+      {
+        "isin": "SE0000000014",
+        "name": "Empresa Demo 14",
+        "open": "2026-02-05T00:00:00",
+        "close": "2026-06-26T00:00:00",
+        "holding_days": 141,
+        "pnl": 81.02
+      },
+      {
+        "isin": "US0000000002",
+        "name": "Empresa Demo 04",
+        "open": "2025-05-27T00:00:00",
+        "close": "2026-07-15T00:00:00",
+        "holding_days": 414,
+        "pnl": 893.4
+      },
+      {
+        "isin": "SE0000000012",
+        "name": "Empresa Demo 12",
+        "open": "2025-07-02T00:00:00",
+        "close": "2026-08-21T00:00:00",
+        "holding_days": 415,
+        "pnl": -282.95
+      }
+    ]
+  },
+  "degiro_cashflow_events": [
+    [
+      "2023-11-08",
+      -75
+    ],
+    [
+      "2023-11-08",
+      -65
+    ],
+    [
+      "2023-11-10",
+      65
+    ],
+    [
+      "2023-11-10",
+      -65
+    ],
+    [
+      "2023-11-10",
+      75
+    ],
+    [
+      "2023-11-10",
+      -75
+    ],
+    [
+      "2024-01-17",
+      -3.9
+    ],
+    [
+      "2024-07-24",
+      -150
+    ],
+    [
+      "2024-07-26",
+      150
+    ],
+    [
+      "2024-07-26",
+      -150
+    ],
+    [
+      "2025-01-21",
+      -250
+    ],
+    [
+      "2025-01-23",
+      250
+    ],
+    [
+      "2025-01-23",
+      -250
+    ],
+    [
+      "2025-01-27",
+      -130
+    ],
+    [
+      "2025-01-30",
+      130
+    ],
+    [
+      "2025-01-30",
+      -130
+    ],
+    [
+      "2025-02-17",
+      -200.5
+    ],
+    [
+      "2025-02-18",
+      -350
+    ],
+    [
+      "2025-02-19",
+      200.5
+    ],
+    [
+      "2025-02-19",
+      -200.5
+    ],
+    [
+      "2025-02-20",
+      350
+    ],
+    [
+      "2025-02-20",
+      -350
+    ],
+    [
+      "2025-02-26",
+      -800
+    ],
+    [
+      "2025-02-28",
+      800
+    ],
+    [
+      "2025-02-28",
+      -800
+    ],
+    [
+      "2025-03-06",
+      -125
+    ],
+    [
+      "2025-03-12",
+      -500
+    ],
+    [
+      "2025-03-13",
+      125
+    ],
+    [
+      "2025-03-13",
+      -125
+    ],
+    [
+      "2025-03-15",
+      500
+    ],
+    [
+      "2025-03-15",
+      -500
+    ],
+    [
+      "2025-03-18",
+      -350
+    ],
+    [
+      "2025-03-20",
+      350
+    ],
+    [
+      "2025-03-20",
+      -350
+    ],
+    [
+      "2025-03-24",
+      -415
+    ],
+    [
+      "2025-03-26",
+      415
+    ],
+    [
+      "2025-03-26",
+      -415
+    ],
+    [
+      "2025-04-01",
+      -225
+    ],
+    [
+      "2025-04-01",
+      -450
+    ],
+    [
+      "2025-04-02",
+      -145
+    ],
+    [
+      "2025-04-04",
+      -300
+    ],
+    [
+      "2025-04-07",
+      -300
+    ],
+    [
+      "2025-04-10",
+      -325
+    ],
+    [
+      "2025-04-11",
+      -500
+    ],
+    [
+      "2025-04-17",
+      -225
+    ],
+    [
+      "2025-04-22",
+      -200
+    ],
+    [
+      "2025-04-24",
+      -450
+    ],
+    [
+      "2025-04-24",
+      -230
+    ],
+    [
+      "2025-04-30",
+      -30
+    ],
+    [
+      "2025-04-30",
+      -15
+    ],
+    [
+      "2025-05-06",
+      -20
+    ],
+    [
+      "2025-05-07",
+      -10
+    ],
+    [
+      "2025-05-07",
+      -265
+    ],
+    [
+      "2025-05-09",
+      -10
+    ],
+    [
+      "2025-05-13",
+      -500
+    ],
+    [
+      "2025-05-15",
+      -500
+    ],
+    [
+      "2025-05-15",
+      -30
+    ],
+    [
+      "2025-05-15",
+      -30
+    ],
+    [
+      "2025-05-21",
+      -500
+    ],
+    [
+      "2025-05-23",
+      -130
+    ],
+    [
+      "2025-05-26",
+      -40
+    ],
+    [
+      "2025-05-27",
+      -250
+    ],
+    [
+      "2025-05-27",
+      -10
+    ],
+    [
+      "2025-05-29",
+      -250
+    ],
+    [
+      "2025-05-30",
+      -500
+    ],
+    [
+      "2025-06-23",
+      -5
+    ],
+    [
+      "2025-06-23",
+      -10
+    ],
+    [
+      "2025-06-26",
+      850
+    ],
+    [
+      "2025-06-27",
+      850
+    ],
+    [
+      "2025-06-27",
+      -850
+    ],
+    [
+      "2025-07-16",
+      -100
+    ],
+    [
+      "2025-08-01",
+      -203
+    ],
+    [
+      "2025-08-01",
+      -3
+    ],
+    [
+      "2025-08-01",
+      -3
+    ],
+    [
+      "2025-08-07",
+      -5
+    ],
+    [
+      "2025-09-11",
+      -200
+    ],
+    [
+      "2025-10-10",
+      -200
+    ],
+    [
+      "2025-10-23",
+      -200
+    ],
+    [
+      "2025-10-24",
+      -100
+    ],
+    [
+      "2025-10-30",
+      -150
+    ],
+    [
+      "2025-10-31",
+      -500
+    ],
+    [
+      "2025-10-31",
+      -350
+    ],
+    [
+      "2025-11-06",
+      -150
+    ],
+    [
+      "2025-11-21",
+      -250
+    ],
+    [
+      "2025-11-28",
+      -465
+    ],
+    [
+      "2025-12-18",
+      -330
+    ],
+    [
+      "2026-01-02",
+      -275
+    ],
+    [
+      "2026-01-21",
+      -250
+    ],
+    [
+      "2026-01-30",
+      -250
+    ],
+    [
+      "2026-02-18",
+      -100
+    ],
+    [
+      "2026-02-24",
+      -150
+    ],
+    [
+      "2026-02-27",
+      -500
+    ],
+    [
+      "2026-03-27",
+      -450
+    ],
+    [
+      "2026-03-30",
+      -500
+    ],
+    [
+      "2026-03-30",
+      -500
+    ],
+    [
+      "2026-03-30",
+      -500
+    ],
+    [
+      "2026-03-30",
+      -150
+    ],
+    [
+      "2026-05-29",
+      -250
+    ],
+    [
+      "2026-06-30",
+      -250
+    ],
+    [
+      "2026-07-14",
+      -750
+    ],
+    [
+      "2026-07-30",
+      -250
+    ],
+    [
+      "2026-08-28",
+      -250
+    ],
+    [
+      "2026-09-30",
+      -300
+    ]
+  ],
+  "journal": []
+}

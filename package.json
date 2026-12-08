@@ -1,0 +1,18 @@
+{
+  "name": "unifolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Panel local de seguimiento de cartera (DEGIRO + Interactive Brokers). Funciona sin conexión; sin dependencias.",
+  "license": "UNLICENSED",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js --open",
+    "serve": "node server.js",
+    "check": "node scripts/check.js",
+    "test": "node --test",
+    "copia": "node scripts/copia-para-compartir.js"
+  }
+}

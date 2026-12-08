@@ -1,0 +1,15 @@
+# Secretos y configuración local (no se suben nunca)
+.env
+/config.json
+
+# Datos personales de cartera, cachés y copias de seguridad locales
+/data/
+/extractos/
+*.tmp
+*.pdf
+
+# Dependencias y entorno local
+node_modules/
+.runtime/
+.DS_Store
+Thumbs.db

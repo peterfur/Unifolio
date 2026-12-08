@@ -1,0 +1,13 @@
+{
+  "titular": "",
+  "autoCommit": false,
+  "autoPush": false,
+  "alphaVantage": {
+    "delayMs": 1300,
+    "cacheMinutes": 15,
+    "autoFx": [
+      "USD"
+    ],
+    "symbols": {}
+  }
+}
