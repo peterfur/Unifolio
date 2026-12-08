@@ -264,7 +264,7 @@ test('servidor: vista previa, importación, repetición, deshacer y commit de lo
   fs.writeFileSync(path.join(dir, '.gitignore'), '.env\ndata/backups/\n');
   git('add', '.gitignore', 'config.json', 'data/portfolio.json'); git('commit', '-q', '-m', 'inicial');
   delete process.env.ALPHAVANTAGE_API_KEY;
-  const { server } = createApp(dir, { quiet: true });
+  const { server } = createApp(dir, { quiet: true, yfinanceClient: null });
   const port = await listen(server);
   t.after(() => close(server));
   const dataFile = path.join(dir, 'data', 'portfolio.json');
