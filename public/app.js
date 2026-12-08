@@ -2848,7 +2848,7 @@
         const row = document.createElement('div');
         row.className = 'price-row';
         const badgeHtml = hasSymbol
-          ? ` <span class="auto-badge">${canAuto ? 'auto · ' : ''}${esc(savedSym.label || savedSym.symbol)}</span><button type="button" class="av-edit-btn" data-pos-edit="${idx}" title="Cambiar o quitar el símbolo de Alpha Vantage" aria-expanded="false">✎ Cambiar</button>`
+          ? ` <span class="auto-badge">${canAuto ? 'auto · ' : ''}${esc(savedSym.label || savedSym.symbol)}</span><button type="button" class="av-edit-btn" data-pos-edit="${idx}" title="Cambiar o quitar el ticker" aria-expanded="false">✎ Cambiar</button>`
           : '';
         row.innerHTML = `<div class="price-row-name">${esc(p.name)} <span class="row-sub">${esc(cur)}</span>${badgeHtml}</div>`;
         const inputsWrap = document.createElement('div');
@@ -2893,7 +2893,7 @@
           const initCur = (savedSym && savedSym.cur) || cur;
           symBox.innerHTML = `
             <div class="av-sym-controls">
-              <input type="text" class="av-sym-input" value="${esc(initSym)}" placeholder="Ticker Alpha Vantage (ej. VRT)" maxlength="15" autocomplete="off" spellcheck="false" aria-label="Ticker Alpha Vantage para ${esc(p.name)}">
+              <input type="text" class="av-sym-input" value="${esc(initSym)}" placeholder="${STATUS.hasYahoo ? 'Ticker Yahoo Finance (ej. MSFT, ASML.AS)' : 'Ticker Alpha Vantage (ej. VRT)'}" maxlength="15" autocomplete="off" spellcheck="false" aria-label="Ticker para ${esc(p.name)}">
               <input type="text" class="av-cur-input" value="${esc(initCur)}" maxlength="3" autocomplete="off" spellcheck="false" aria-label="Divisa del ticker">
               <button type="button" class="btn-mini av-detect-btn">Autodetectar</button>
               <button type="button" class="btn-mini btn-mini-primary av-save-btn">Guardar</button>
@@ -2927,14 +2927,14 @@
             candWrap.innerHTML = '';
             candWrap.hidden = true;
             try {
-              const r = await api('GET', '/api/symbol-search?q=' + encodeURIComponent(p.name) + '&cur=' + encodeURIComponent(cur));
+              const r = await api('GET', '/api/symbol-search?q=' + encodeURIComponent(p.name) + '&cur=' + encodeURIComponent(cur) + (p.isin ? '&isin=' + encodeURIComponent(p.isin) : ''));
               if (r.best){
                 symInp.value = r.best.symbol;
                 if (r.best.currency) curInp.value = r.best.currency;
                 symStatus.style.color = 'var(--good)';
                 symStatus.textContent = `Sugerido: ${r.best.symbol} (${r.best.currency || cur})`;
               } else {
-                symStatus.textContent = 'Sin resultados en Alpha Vantage';
+                symStatus.textContent = STATUS.hasYahoo ? 'Sin resultados en Yahoo Finance' : 'Sin resultados en Alpha Vantage';
               }
               if (Array.isArray(r.matches) && r.matches.length > 1){
                 r.matches.slice(0, 5).forEach(m=>{
@@ -3158,6 +3158,18 @@
       fetchInFlight = true;
       retryBtn.disabled = true;
       const myRun = ++runId;
+      const missingSyms = STATUS.hasYahoo && MARKET_POS.some(it=>{ const k = posSymKey(it.p); return k && !avMap()[k]; });
+      if (missingSyms){
+        statusEl.textContent = 'Detectando tickers en Yahoo Finance…';
+        try {
+          const det = await api('POST', '/api/symbols/autodetect', {});
+          if (myRun !== runId) { fetchInFlight = false; retryBtn.disabled = false; return; }
+          if (det && det.symbols && Object.keys(det.detected || {}).length){
+            CONFIG.symbols = det.symbols;
+            buildInputs({ preserveDrafts: true });
+          }
+        } catch (_) { /* continuar con los que ya tengan ticker */ }
+      }
       statusEl.textContent = 'Buscando precios y tipos de cambio…';
       const queue = buildQueue();
       const needed = queue.filter(it=>!it.optional).length;

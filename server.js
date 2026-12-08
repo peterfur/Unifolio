@@ -552,14 +552,14 @@ function createApp(root, options) {
       try {
         let best = null;
         if (preferYahoo) {
-          const res = await searchSymbolYahoo(pos.name, targetCur);
+          const res = await searchSymbolYahoo(pos.name, targetCur, pos.isin);
           best = res && res.best;
         }
         if (!best && apiKey()) {
           const matches = await client().symbolSearch(query);
           best = pickBestSymbolMatch(matches, { currency: targetCur, name: pos.name });
         }
-        if (best && (!targetCur || best.currency === targetCur) && (!best.type || /^equity$/i.test(best.type)) && best.matchScore >= 0.6) {
+        if (best && (!targetCur || !best.currency || best.currency === targetCur) && (!best.type || /^(equity|etf)$/i.test(best.type)) && best.matchScore >= 0.6) {
           autoSymbols[key] = {
             symbol: best.symbol,
             cur: best.currency || targetCur || 'EUR',
@@ -574,12 +574,22 @@ function createApp(root, options) {
     return autoSymbols;
   }
 
-  async function searchSymbolYahoo(rawQuery, cur) {
+  async function searchSymbolYahoo(rawQuery, cur, isin) {
     if (!yfClient || typeof yfClient.searchSymbol !== 'function') return { query: rawQuery, matches: [], best: null };
+    const cleanIsin = isin ? String(isin).trim().toUpperCase() : '';
     const cleaned = cleanSearchQuery(rawQuery) || rawQuery;
     let usedQuery = cleaned;
-    let rawHits = await yfClient.searchSymbol(cleaned);
-    if (!rawHits.length && cleaned.toLowerCase() !== rawQuery.toLowerCase()) {
+    let rawHits = [];
+    if (cleanIsin && ISIN_RE.test(cleanIsin)) {
+      try {
+        rawHits = await yfClient.searchSymbol(cleanIsin);
+        if (rawHits.length) usedQuery = cleanIsin;
+      } catch (_) { rawHits = []; }
+    }
+    if (!rawHits.length && cleaned) {
+      rawHits = await yfClient.searchSymbol(cleaned);
+    }
+    if (!rawHits.length && cleaned.toLowerCase() !== String(rawQuery || '').toLowerCase()) {
       usedQuery = rawQuery;
       rawHits = await yfClient.searchSymbol(rawQuery);
     }
@@ -596,9 +606,17 @@ function createApp(root, options) {
     return { query: usedQuery, matches, best, source: 'yahoo' };
   }
 
-  async function searchSymbol(rawQuery, cur) {
+  async function searchSymbol(rawQuery, cur, isin) {
+    if (useYahooPrimary() && yfClient) {
+      try {
+        const yh = await searchSymbolYahoo(rawQuery, cur, isin);
+        if (yh.matches.length || !apiKey()) return yh;
+      } catch (_) {
+        if (!apiKey()) throw _;
+      }
+    }
     if (!apiKey()) {
-      if (yfClient) return searchSymbolYahoo(rawQuery, cur);
+      if (yfClient) return searchSymbolYahoo(rawQuery, cur, isin);
       return client().symbolSearch(rawQuery); // lanza QuoteError('no_api_key')
     }
     try {
@@ -612,7 +630,7 @@ function createApp(root, options) {
       }
       if (!matches.length && yfClient) {
         try {
-          const yh = await searchSymbolYahoo(rawQuery, cur);
+          const yh = await searchSymbolYahoo(rawQuery, cur, isin);
           if (yh.matches.length) return yh;
         } catch (_) {}
       }
@@ -620,7 +638,7 @@ function createApp(root, options) {
       return { query: usedQuery, matches, best };
     } catch (err) {
       if (yfClient) {
-        try { return await searchSymbolYahoo(rawQuery, cur); } catch (_) {}
+        try { return await searchSymbolYahoo(rawQuery, cur, isin); } catch (_) {}
       }
       throw err;
     }
@@ -765,10 +783,24 @@ function createApp(root, options) {
     }
     if (route === 'GET /api/symbol-search') {
       const q = String(url.searchParams.get('q') || '').trim().slice(0, 120);
-      if (!q) throw new UserError('Falta el texto de búsqueda.', 'q');
+      const isin = String(url.searchParams.get('isin') || '').trim().toUpperCase();
+      if (!q && !isin) throw new UserError('Falta el texto de búsqueda.', 'q');
       const curRaw = String(url.searchParams.get('cur') || '').trim().toUpperCase();
       if (curRaw && !/^[A-Z]{3}$/.test(curRaw)) throw new UserError('Divisa no válida.', 'cur');
-      return send(res, 200, await searchSymbol(q, curRaw || ''));
+      return send(res, 200, await searchSymbol(q || isin, curRaw || '', isin));
+    }
+    if (route === 'POST /api/symbols/autodetect') {
+      await readBody(req);
+      return send(res, 200, await exclusive(async () => {
+        const data = store.load();
+        const cfg = store.loadConfig();
+        const existingSymbols = (cfg.alphaVantage && cfg.alphaVantage.symbols) || {};
+        const extraPos = Object.values(data.extra_brokers || {}).flatMap((b) => (b && b.positions) || []);
+        const allPos = (data.degiro_open_positions || []).concat(extraPos);
+        const detected = await autoDetectSymbols(allPos, existingSymbols, cfg, 30);
+        const freshCfg = store.loadConfig();
+        return { ok: true, detected, symbols: (freshCfg.alphaVantage && freshCfg.alphaVantage.symbols) || {} };
+      }));
     }
     if (route === 'GET /api/fx') {
       const cur = String(url.searchParams.get('currency') || '').toUpperCase();
